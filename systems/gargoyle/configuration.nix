@@ -155,15 +155,6 @@
     };
   };
 
-  services.firefly-iii = {
-    enable = true;
-    enableNginx = true;
-    virtualHost = "accounting.boeschen.me";
-    settings = {
-      APP_KEY_FILE = "/var/secrets/firefly-iii-app-key.txt";
-    };
-  };
-
   services.jellyfin = {
     enable = true;
     openFirewall = true;
@@ -253,11 +244,6 @@
       };
     };
 
-    virtualHosts."accounting.boeschen.me" = {
-      forceSSL = true;
-      enableACME = true;
-    };
-
     virtualHosts."homeassistant.boeschen.me" = {
       forceSSL = true;
       enableACME = true;
@@ -300,11 +286,6 @@
       webroot = null;
     };
     certs."photos.catouc.com" = {
-      dnsProvider = "cloudflare";
-      environmentFile = /var/secrets/cloudflare;
-      webroot = null;
-    };
-    certs."accounting.boeschen.me" = {
       dnsProvider = "cloudflare";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
