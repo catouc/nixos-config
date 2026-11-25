@@ -282,36 +282,43 @@
     defaults.email = "acme@philipp.boeschen.me";
     certs."jellyfin.catouc.com" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."photos.catouc.com" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."ebooks.boeschen.me" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."homeassistant.boeschen.me" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."torrent.catouc.com" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."travel.erikaszucs.com" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
     certs."onecastle.erikaszucs.com" = {
       dnsProvider = "cloudflare";
+      dnsResolver = "1.1.1.1:53";
       environmentFile = /var/secrets/cloudflare;
       webroot = null;
     };
