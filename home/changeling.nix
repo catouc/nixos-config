@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ self, sources, pkgs, config, ... }:
 {
   imports = [
     ./modules/niri.nix

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ self, sources, config, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -13,6 +13,7 @@
     ../modules/user.nix
     ../modules/windowmanager.nix
     ../modules/redshift.nix
+    "${sources.home-manager}/nixos"
 
     (import ../modules/fonts.nix { pkgs = pkgs; })
     (import ../modules/network.nix {
@@ -20,6 +21,23 @@
       hostName = "changeling";
     })
   ];
+
+  home-manager.useGlobalPkgs = true;
+  home-manager.useUserPackages = true;
+  home-manager.extraSpecialArgs = { inherit self sources; };
+  home-manager.users.pb = {
+    imports = [
+      ../../home/modules/base_packages.nix
+      ../../home/modules/common.nix
+      ../../home/modules/shell.nix
+      ../../home/modules/terminal.nix
+      ../../home/modules/editor.nix
+
+      ../../home/changeling.nix
+    ];
+
+  };
+
 
   networking.nftables.enable = true;
   networking.nftables.flushRuleset = true;
@@ -47,6 +65,7 @@
   programs.steam.enable = true;
   programs.steam.gamescopeSession.enable = true;
   programs.gamemode.enable = true;
+  programs.tack.enable = true;
 
   hardware.bluetooth.enable = true;
 
@@ -59,6 +78,8 @@
 
   powerManagement.powertop.enable = true;
   services.tlp.enable = true;
+
+  virtualisation.docker.enable = true;
 
   services.fwupd.enable = true;
   services.openssh = {

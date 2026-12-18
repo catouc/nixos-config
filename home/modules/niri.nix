@@ -1,10 +1,11 @@
-{ pkgs, config, lib, ... }:
+{ self, sources, pkgs, config, lib, ... }:
 let
   cfg = config.pb.home.niri;
 in
 {
   imports = [
     ./waybar.nix
+    sources.niri.homeModules.niri
   ];
 
   options.pb.home.niri = {
@@ -101,15 +102,15 @@ in
 
           "Mod+Tab".action = focus-workspace-previous;
 
-          "Mod+1".action = focus-workspace 1;
-          "Mod+2".action = focus-workspace 2;
-          "Mod+3".action = focus-workspace 3;
-          "Mod+4".action = focus-workspace 4;
-          "Mod+5".action = focus-workspace 5;
-          "Mod+6".action = focus-workspace 6;
-          "Mod+7".action = focus-workspace 7;
-          "Mod+8".action = focus-workspace 8;
-          "Mod+9".action = focus-workspace 9;
+          "Mod+1".action.focus-workspace = 1;
+          "Mod+2".action.focus-workspace = 2;
+          "Mod+3".action.focus-workspace = 3;
+          "Mod+4".action.focus-workspace = 4;
+          "Mod+5".action.focus-workspace = 5;
+          "Mod+6".action.focus-workspace = 6;
+          "Mod+7".action.focus-workspace = 7;
+          "Mod+8".action.focus-workspace = 8;
+          "Mod+9".action.focus-workspace = 9;
 
           "Mod+Ctrl+1".action.move-column-to-workspace = 1;
           "Mod+Ctrl+2".action.move-column-to-workspace = 2;

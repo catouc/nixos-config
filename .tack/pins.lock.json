@@ -1,0 +1,74 @@
+{
+  "feed-to-epub": {
+    "type": "github",
+    "owner": "catouc",
+    "repo": "feed-to-epub",
+    "rev": "1d87b2d36230819911a6de29162c41f366f9688c",
+    "narHash": "sha256-LIEh5ImUzpc0C04I9NmMZmDr3pj6jSp70P3a29QA9Kk=",
+    "lastModified": 1779963401
+  },
+  "firefly-iii-importer": {
+    "type": "github",
+    "owner": "catouc",
+    "repo": "firefly-iii-importer",
+    "rev": "10e63d19d31698f9861626d2723116f5ed518fc7",
+    "narHash": "sha256-HTUftW7r/ZMEkMcr704E6AsKZDy8YKrrUNnI4g/LWG4=",
+    "lastModified": 1740321988
+  },
+  "gitlab-notifications": {
+    "type": "github",
+    "owner": "catouc",
+    "repo": "gitlab-notifications",
+    "rev": "0ee88444baca5f0a062a6c137478256e9d0d8f5f",
+    "narHash": "sha256-vUZqWZ29i4CDj3Eaj58vwr1SBRemxrpYWnMtQqOi64A=",
+    "lastModified": 1719221199
+  },
+  "home-manager": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "home-manager",
+    "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+    "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+    "lastModified": 1797414674
+  },
+  "jiwa": {
+    "type": "github",
+    "owner": "catouc",
+    "repo": "jiwa",
+    "rev": "0fe3a0f7f3d5d8e5817740ab6aadc8f9f6b2ab1a",
+    "narHash": "sha256-9R3RfICt44VMXHPqdIJkW0Af+j3OnwAc1N/A5+mYCLI=",
+    "lastModified": 1729440912
+  },
+  "mytube": {
+    "type": "github",
+    "owner": "catouc",
+    "repo": "mytube",
+    "rev": "c83cef346d62b3c6335785633cd4b3e6e128f82e",
+    "narHash": "sha256-uOZSufxveDzLQ98wIfH87ZoshNZIKbgFx0sLnyqdmEg=",
+    "lastModified": 1795006421
+  },
+  "niri": {
+    "type": "github",
+    "owner": "epireyn",
+    "repo": "niri-flake",
+    "rev": "4915223e270db6b6b508bbe18c6f0c770431eff9",
+    "narHash": "sha256-vBgnKe8sdj26XPj3nfvLtv+jT8O6sSqZo/LUZaxdIT4=",
+    "lastModified": 1797592972
+  },
+  "nixgl": {
+    "type": "github",
+    "owner": "nix-community",
+    "repo": "nixGL",
+    "rev": "4306ae1d15adf3d386f1462b330d4f2648404711",
+    "narHash": "sha256-c263mBFrDLv2/sguzQeKL99aJ4PkCdcUzcAuA5Cpzjo=",
+    "lastModified": 1793798159
+  },
+  "nixpkgs": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341
+  }
+}
