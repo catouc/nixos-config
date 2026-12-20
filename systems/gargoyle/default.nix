@@ -2,17 +2,20 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{ self, sources, config, lib, pkgs, ... }:
 
 {
   imports =
     [
       ./hardware-configuration.nix
 
-      ../modules/mullvad.nix
-      ../modules/nix.nix
-      ../modules/ntp.nix
-      ../modules/terminal.nix
+      self.systemModules.mullvad
+      self.systemModules.nix
+      self.systemModules.ntp
+      self.systemModules.terminal
+      "${sources.home-manager}/nixos"
+      "${sources.feed-to-epub}/nixos"
+      "${sources.mytube}/nixos" # TODO: these will need adjustment on my repositories
       ../../packages/onecastle/nixos-module.nix
     ];
 

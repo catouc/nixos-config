@@ -3,47 +3,34 @@
   imports = [
     ./hardware-configuration.nix
 
-    ../modules/boot.nix
-    ../modules/nix.nix
-    ../modules/locale.nix
-    ../modules/mullvad.nix
-    ../modules/ntp.nix
-    ../modules/security.nix
-    ../modules/sound.nix
-    ../modules/user.nix
-    ../modules/windowmanager.nix
-    ../modules/redshift.nix
+    self.systemModules.boot
+    self.systemModules.fonts
+    self.systemModules.home-manager
+    self.systemModules.locale
+    self.systemModules.mullvad
+    self.systemModules.network
+    self.systemModules.nix
+    self.systemModules.ntp
+    self.systemModules.redshift
+    self.systemModules.security
+    self.systemModules.sound
+    self.systemModules.user
+    self.systemModules.windowmanager
     "${sources.home-manager}/nixos"
-
-    (import ../modules/fonts.nix { pkgs = pkgs; })
-    (import ../modules/network.nix {
-      networkManagerEnabled = true;
-      hostName = "changeling";
-    })
   ];
 
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = { inherit self sources; };
-  home-manager.users.pb = {
-    imports = [
-      ../../home/modules/base_packages.nix
-      ../../home/modules/common.nix
-      ../../home/modules/shell.nix
-      ../../home/modules/terminal.nix
-      ../../home/modules/editor.nix
-
-      ../../home/changeling.nix
-    ];
-
+  pb.home-manager = {
+    enable = true;
+    userModule = ../../home/changeling.nix;
   };
 
-
-  networking.nftables.enable = true;
-  networking.nftables.flushRuleset = true;
-  networking.nameservers = [ "1.1.1.1" "4.4.4.4" ];
+  pb.network = {
+    enable = true;
+    hostName = "changeling";
+  };
 
   pb.locale.enable = true;
+  pb.fonts.enable = true;
 
   pb.mullvad = {
     enable = true;
