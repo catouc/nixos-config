@@ -9,6 +9,7 @@
     [
       ./hardware-configuration.nix
 
+      self.systemModules.home-manager
       self.systemModules.mullvad
       self.systemModules.nix
       self.systemModules.ntp
@@ -48,6 +49,11 @@
     (import "${sources.mytube}/overlay.nix")
     (import "${sources.feed-to-epub}/overlay.nix")
   ];
+
+  pb.home-manager = {
+    enable = true;
+    userModule = ../../home/gargoyle.nix;
+  };
 
   environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
 
