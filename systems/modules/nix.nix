@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ self, sources, pkgs, ... }:
 {
   nix = {
     optimise.automatic = true;
@@ -10,6 +10,11 @@
     extraOptions = ''
       experimental-features = nix-command flakes
     '';
+
+    nixPath = [
+      "nixpkgs=${pkgs.path}"
+      "nixos-config=/etc/nixos/configuration.nix"
+    ];
 
     package = pkgs.lixPackageSets.stable.lix;
   };
