@@ -16,7 +16,6 @@
       "${sources.home-manager}/nixos"
       "${sources.feed-to-epub}/nixos"
       "${sources.mytube}/nixos" # TODO: these will need adjustment on my repositories
-      ../../packages/onecastle/nixos-module.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -44,6 +43,11 @@
       vpl-gpu-rt
     ];
   };
+
+  nixpkgs.overlays = [
+    (import "${sources.mytube}/overlay.nix")
+    (import "${sources.feed-to-epub}/overlay.nix")
+  ];
 
   environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
 
@@ -100,10 +104,6 @@
     kavita = {
       extraGroups = [ "media" ];
     };
-
-    feed-to-epub = {
-      extraGroups = [ "media" ];
-    };
   };
 
   # This is broken until https://github.com/NixOS/nixpkgs/issues/385996 is fixed.
@@ -116,11 +116,6 @@
         ports = [ 8443 443 22 ];
       }
     ];
-  };
-
-  pb.onecastle = {
-    enable = true;
-    port = 8888;
   };
 
   services.beszel.agent = {
@@ -196,9 +191,9 @@
   services.kavita = {
     enable = true;
     dataDir = "/media/ebooks";
-    tokenKeyFile = "/var/secrets/kavita";
 
     settings = {
+      TokenKey = "/var/secrets/kavita";
       options = {
         IpAddresses = "127.0.0.1";
       };
@@ -221,13 +216,6 @@
       enableACME = true;
 
       locations."/".proxyPass = "http://127.0.0.1:5000";
-    };
-
-    virtualHosts."onecastle.erikaszucs.com" = {
-      forceSSL = true;
-      enableACME = true;
-
-      locations."/".proxyPass = "http://127.0.0.1:${toString config.pb.onecastle.port}";
     };
 
     virtualHosts."photos.catouc.com" = {
@@ -286,43 +274,37 @@
     certs."jellyfin.catouc.com" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
     certs."photos.catouc.com" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
     certs."ebooks.boeschen.me" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
     certs."homeassistant.boeschen.me" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
     certs."torrent.catouc.com" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
     certs."travel.erikaszucs.com" = {
       dnsProvider = "cloudflare";
       dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
-      webroot = null;
-    };
-    certs."onecastle.erikaszucs.com" = {
-      dnsProvider = "cloudflare";
-      dnsResolver = "1.1.1.1:53";
-      environmentFile = /var/secrets/cloudflare;
+      environmentFile = "/var/secrets/cloudflare";
       webroot = null;
     };
   };

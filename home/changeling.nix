@@ -1,9 +1,8 @@
 { self, sources, pkgs, config, ... }:
 {
   imports = [
-    ./modules/niri.nix
-    ./modules/waybar.nix
-    ./modules/git.nix
+    self.homeModules.niri
+    self.homeModules.git
   ];
 
   home = {

@@ -1,4 +1,4 @@
-{ pkgs, config, lib, ... }:
+{ self, sources, pkgs, config, lib, ... }:
 let
   cfg = config.pb.home.waybar;
 in

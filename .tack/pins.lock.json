@@ -1,11 +1,16 @@
 {
+  "$declared": {
+    "feed-to-epub": "github:catouc/feed-to-epub",
+    "mytube": "github:catouc/mytube"
+  },
   "feed-to-epub": {
     "type": "github",
     "owner": "catouc",
     "repo": "feed-to-epub",
-    "rev": "1d87b2d36230819911a6de29162c41f366f9688c",
-    "narHash": "sha256-LIEh5ImUzpc0C04I9NmMZmDr3pj6jSp70P3a29QA9Kk=",
-    "lastModified": 1779963401
+    "rev": "096ddabe432cacf3bce33eed6b3afae0c18f6c1e",
+    "narHash": "sha256-n7esMUnYjLJghIP/D91RiAghTdUOZAN5mHX2sOvcmCQ=",
+    "lastModified": 1798285178,
+    "public": true
   },
   "firefly-iii-importer": {
     "type": "github",
@@ -43,9 +48,10 @@
     "type": "github",
     "owner": "catouc",
     "repo": "mytube",
-    "rev": "c83cef346d62b3c6335785633cd4b3e6e128f82e",
-    "narHash": "sha256-uOZSufxveDzLQ98wIfH87ZoshNZIKbgFx0sLnyqdmEg=",
-    "lastModified": 1795006421
+    "rev": "7836ae501a33cfe0d716bcbed0c5fb7a8c612e01",
+    "narHash": "sha256-7A7sDZRNpvYHnyDDeYvIMgCQqKrI6C4xdZuO+gfSwkg=",
+    "lastModified": 1798284269,
+    "public": true
   },
   "niri": {
     "type": "github",

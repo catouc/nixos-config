@@ -4,7 +4,7 @@ let
 in
 {
   imports = [
-    ./waybar.nix
+    self.homeModules.waybar
     sources.niri.homeModules.niri
   ];
 
