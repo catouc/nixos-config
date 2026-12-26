@@ -197,9 +197,8 @@
   services.kavita = {
     enable = true;
     dataDir = "/media/ebooks";
-
+    credentials.token_key = "/var/secrets/kavita";
     settings = {
-      TokenKey = "/var/secrets/kavita";
       options = {
         IpAddresses = "127.0.0.1";
       };
