@@ -1,9 +1,9 @@
-{ pkgs, ... }: {
+{ self, sources, config, lib, pkgs, ... }: {
   imports = [
-    ../modules/nix.nix
-    ../modules/ntp.nix
-    ../modules/security.nix
-    ../modules/terminal.nix
+    self.systemModules.nix
+    self.systemModules.ntp
+    self.systemModules.security
+    self.systemModules.terminal
     ../../packages/spliit/nixos-module.nix
 
     ./hardware-configuration.nix
@@ -21,6 +21,10 @@
     logRefusedConnections = false;
     allowedTCPPorts = [ 22 80 443 ];
   };
+
+  nixpkgs.overlays = [
+    (import ../../packages/spliit/overlay.nix)
+  ];
 
   users.users = {
     pb = {

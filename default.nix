@@ -33,4 +33,5 @@ in
 
   nixosConfigurations.changeling = nixos nixpkgs ./systems/changeling;
   nixosConfigurations.gargoyle = nixos nixpkgs ./systems/gargoyle;
+  nixosConfigurations.marut = nixos nixpkgs ./systems/marut;
 }
