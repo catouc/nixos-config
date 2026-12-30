@@ -1,7 +1,14 @@
 {
   "$declared": {
     "feed-to-epub": "github:catouc/feed-to-epub",
-    "mytube": "github:catouc/mytube"
+    "firefly-iii-importer": "github:catouc/firefly-iii-importer",
+    "gitlab-notifications": "github:catouc/gitlab-notifications?ref=0.2.1",
+    "home-manager": "github:nix-community/home-manager",
+    "jiwa": "github:catouc/jiwa",
+    "mytube": "github:catouc/mytube",
+    "niri": "github:epireyn/niri-flake",
+    "nixgl": "github:nix-community/nixGL",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable"
   },
   "feed-to-epub": {
     "type": "github",
@@ -32,9 +39,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
-    "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
-    "lastModified": 1797414674
+    "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+    "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+    "lastModified": 1798625128,
+    "public": true
   },
   "jiwa": {
     "type": "github",
@@ -57,9 +65,10 @@
     "type": "github",
     "owner": "epireyn",
     "repo": "niri-flake",
-    "rev": "4915223e270db6b6b508bbe18c6f0c770431eff9",
-    "narHash": "sha256-vBgnKe8sdj26XPj3nfvLtv+jT8O6sSqZo/LUZaxdIT4=",
-    "lastModified": 1797592972
+    "rev": "c12c1cb6c0d65b24b1f76396adb7247945cecdb1",
+    "narHash": "sha256-WYErPHsO7l0xw7ieJARHhn+2VTY3rWhrUCf9LGWCN2Q=",
+    "lastModified": 1798570783,
+    "public": true
   },
   "nixgl": {
     "type": "github",
@@ -73,8 +82,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-    "lastModified": 1797460341
+    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+    "lastModified": 1798465808,
+    "public": true
   }
 }
