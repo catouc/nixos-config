@@ -273,6 +273,11 @@
     group = "media";
   };
 
+  services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql_19;
+  };
+
   security.acme = {
     acceptTerms = true;
     defaults.email = "acme@philipp.boeschen.me";
