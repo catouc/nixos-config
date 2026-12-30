@@ -1,11 +1,13 @@
 { self, sources, config, lib, pkgs, ... }: {
   imports = [
+    self.systemModules.home-manager
     self.systemModules.nix
     self.systemModules.ntp
     self.systemModules.security
     self.systemModules.terminal
     ../../packages/spliit/nixos-module.nix
 
+    "${sources.home-manager}/nixos"
     ./hardware-configuration.nix
   ];
 
@@ -25,6 +27,11 @@
   nixpkgs.overlays = [
     (import ../../packages/spliit/overlay.nix)
   ];
+
+  pb.home-manager = {
+    enable = true;
+    userModule = ../../home/marut.nix;
+  };
 
   users.users = {
     pb = {
